@@ -1,0 +1,20 @@
+{
+  "name": "da-lab-nuxt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "^3.21.6",
+    "vue": "^3.5.34",
+    "vue-router": "^5.0.7",
+    "@prismicio/client": "^7.7.0",
+    "@prismicio/vue": "^5.1.0",
+    "gsap": "^3.12.5"
+  }
+}
