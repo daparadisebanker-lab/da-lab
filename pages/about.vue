@@ -35,7 +35,7 @@ const disciplines = [
       <!-- Right: role + first bio paragraph + photo -->
       <div class="hero-right fade-up-2">
         <p class="hero-role">Multi-disciplinary<br>Designer &amp; Artist</p>
-        <p class="hero-bio">{{ about.bio[0] }}</p>
+        <p class="hero-bio">{{ about.statement[0] }}</p>
         <a href="#biography" class="cta">Read More ↓</a>
       </div>
 
@@ -69,10 +69,23 @@ const disciplines = [
 
         <div class="bio-paragraphs">
           <p
-            v-for="(para, i) in about.bio.slice(1)"
-            :key="i"
+            v-for="(para, i) in about.statement.slice(1)"
+            :key="`s-${i}`"
             class="bio-para"
             :class="{ 'first': i === 0 }"
+          >
+            {{ para }}
+          </p>
+
+          <div class="bio-sub-header">
+            <span class="section-tag">Biography</span>
+            <div class="section-line" />
+          </div>
+
+          <p
+            v-for="(para, i) in about.bio"
+            :key="`b-${i}`"
+            class="bio-para bio-para--secondary"
           >
             {{ para }}
           </p>
@@ -121,8 +134,8 @@ const disciplines = [
 
     <!-- ── FOOTER ───────────────────────────────────────────────── -->
     <footer class="footer">
-      <span>DA LAB © 2026</span>
       <span>Muhammad Muaaz</span>
+      <span>© 2026</span>
     </footer>
 
   </div>
@@ -130,10 +143,11 @@ const disciplines = [
 
 <script lang="ts">
 const credentials = [
-  { label: 'Based',      value: 'Lima, Peru' },
-  { label: 'Professional Experience', value: 'Head of Research and Innovation' },
-  { label: 'Education',  value: 'Cambridge A-Level Art & Design' },
-  { label: 'Languages',  value: 'Urdu · Spanish · English · Italian' },
+  { label: 'Based',                  value: 'Lima, Peru' },
+  { label: 'Professional Experience', value: 'Paradise Education Group — Head of Research and Innovation' },
+  { label: 'Education',              value: 'Cambridge A-Level Art & Design' },
+  { label: 'Languages',              value: 'Urdu · Spanish · English · Italian' },
+  { label: 'Currently Applying',     value: 'NABA Milan — BA Painting and Visual Arts' },
 ]
 </script>
 
@@ -311,6 +325,13 @@ const credentials = [
   color: #555;
 }
 .bio-para.first { color: #777; }
+.bio-para--secondary { color: #888; font-size: 0.78rem; }
+.bio-sub-header {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+.bio-sub-header .section-tag { white-space: nowrap; }
+.bio-sub-header .section-line { flex: 1; height: 1px; background: #111; }
 .bio-para.first::first-letter {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 4rem;

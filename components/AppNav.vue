@@ -1,7 +1,7 @@
 <template>
   <header class="nav">
     <NuxtLink to="/" class="nav-logo">
-      <img src="/logo.png" alt="DA LAB" class="nav-logo-img" />
+      <span class="nav-logo-text">Muhammad Muaaz</span>
     </NuxtLink>
     <nav class="nav-links">
       <NuxtLink to="/#works" class="nav-link">Works</NuxtLink>
@@ -32,10 +32,12 @@
   transition: opacity 0.2s;
 }
 .nav-logo:hover { opacity: 0.5; }
-.nav-logo-img {
-  height: 2rem;
-  width: auto;
-  display: block;
+.nav-logo-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #0d0d0d;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 .nav-links { display: flex; gap: 2rem; }

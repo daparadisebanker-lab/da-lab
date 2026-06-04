@@ -13,14 +13,12 @@ useHead({ title: `${work.value?.title} — DA LAB` })
 
 const categoryLabel: Record<string, string> = {
   photography: 'Photography',
-  '2d': '2D',
-  '3d': '3D',
-  sketches: 'Sketches & Notes',
+  painting: 'Painting',
+  'ceramics-sculpture': 'Ceramics & Sculpture',
+  'process-drawing': 'Process & Drawing',
 }
 const subcategoryLabel: Record<string, string> = {
-  'exhibition-design': 'Exhibition Design',
-  illustration: 'Illustration',
-  'digital-illustration': 'Digital Illustration',
+  drawing: 'Drawing',
 }
 const displayCategory = computed(() => {
   if (!work.value) return ''

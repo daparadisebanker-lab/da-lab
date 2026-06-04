@@ -5,9 +5,10 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      title: 'DA LAB — Muhammad Muaaz',
+      title: 'Muhammad Muaaz',
+      htmlAttrs: { lang: 'en' },
       meta: [
-        { name: 'description', content: 'Multi-disciplinary artist — paintings, ceramics, analog photography, process.' }
+        { name: 'description', content: 'Muhammad Muaaz — Artist. Lima, Peru. Painting, drawing, ceramics, and photography. NABA BA Fine Art applicant 2025.' }
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

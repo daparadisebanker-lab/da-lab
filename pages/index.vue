@@ -1,71 +1,55 @@
 <script setup lang="ts">
-import type { WorkCategory, WorkSubcategory } from '~/composables/useWorks'
+import type { WorkCategory } from '~/composables/useWorks'
 
 const { works } = useWorks()
 
-type FilterValue = 'all' | WorkCategory | `sketches:${NonNullable<WorkSubcategory>}`
+type FilterValue = 'all' | WorkCategory | 'process-drawing:drawing'
 
 const active = ref<FilterValue>('all')
 
 const topFilters = [
-  { label: 'All',              value: 'all' as FilterValue,          count: () => works.length },
-  { label: '2D',               value: '2d' as FilterValue,           count: () => works.filter(w => w.category === '2d').length },
-  { label: '3D',               value: '3d' as FilterValue,           count: () => works.filter(w => w.category === '3d').length },
-  { label: 'Photography',      value: 'photography' as FilterValue,  count: () => works.filter(w => w.category === 'photography').length },
-  { label: 'Sketches & Notes', value: 'sketches' as FilterValue,     count: () => works.filter(w => w.category === 'sketches').length },
+  { label: 'All',                  value: 'all' as FilterValue,               count: () => works.length },
+  { label: 'Painting',             value: 'painting' as FilterValue,           count: () => works.filter(w => w.category === 'painting').length },
+  { label: 'Ceramics & Sculpture', value: 'ceramics-sculpture' as FilterValue, count: () => works.filter(w => w.category === 'ceramics-sculpture').length },
+  { label: 'Photography',          value: 'photography' as FilterValue,        count: () => works.filter(w => w.category === 'photography').length },
+  { label: 'Process & Drawing',    value: 'process-drawing' as FilterValue,    count: () => works.filter(w => w.category === 'process-drawing').length },
 ]
 
-const sketchSubFilters = [
-  { label: 'All Sketches',      value: 'sketches' as FilterValue },
-  { label: 'Exhibition Design', value: 'sketches:exhibition-design' as FilterValue },
-  { label: 'Illustration',      value: 'sketches:illustration' as FilterValue },
+const processSubFilters = [
+  { label: 'All Process & Drawing', value: 'process-drawing' as FilterValue },
+  { label: 'Drawing',               value: 'process-drawing:drawing' as FilterValue },
 ]
 
-const twoDSubFilters = [
-  { label: 'All 2D',                value: '2d' as FilterValue },
-  { label: 'Digital Illustration',  value: '2d:digital-illustration' as FilterValue },
-]
-
-const showSketchSub = computed(() =>
-  ['sketches', 'sketches:exhibition-design', 'sketches:illustration'].includes(active.value)
-)
-
-const show2DSub = computed(() =>
-  ['2d', '2d:digital-illustration'].includes(active.value)
+const showProcessSub = computed(() =>
+  ['process-drawing', 'process-drawing:drawing'].includes(active.value)
 )
 
 const visible = computed(() => {
   if (active.value === 'all') return works
-  if (active.value === 'sketches') return works.filter(w => w.category === 'sketches')
-  if (active.value === 'sketches:exhibition-design') return works.filter(w => w.subcategory === 'exhibition-design')
-  if (active.value === 'sketches:illustration') return works.filter(w => w.subcategory === 'illustration')
-  if (active.value === '2d') return works.filter(w => w.category === '2d')
-  if (active.value === '2d:digital-illustration') return works.filter(w => w.subcategory === 'digital-illustration')
+  if (active.value === 'process-drawing:drawing') return works.filter(w => w.subcategory === 'drawing')
   return works.filter(w => w.category === active.value)
 })
 
 const hoverLabel = (w: typeof works[0]) => {
-  if (w.subcategory === 'digital-illustration') return 'Digital Illustration'
-  if (w.subcategory === 'exhibition-design') return 'Exhibition Design'
-  if (w.subcategory === 'illustration') return 'Illustration'
+  if (w.subcategory === 'drawing') return 'Drawing'
   const map: Record<string, string> = {
-    photography: 'Photography', '2d': '2D',
-    '3d': '3D', sketches: 'Sketches & Notes',
+    photography: 'Photography',
+    painting: 'Painting',
+    'ceramics-sculpture': 'Ceramics & Sculpture',
+    'process-drawing': 'Process & Drawing',
   }
   return map[w.category] || w.category
 }
 
-// Works that span 2 columns — choreographed for row-level colour balance
 const featured = new Set(['003', '004', '013', '015', '017', '021'])
-// Works shot on white/light backgrounds — give them internal padding
 const lightBg = (w: typeof works[0]) =>
-  ['photography', '3d', 'sketches'].includes(w.category)
+  ['photography', 'ceramics-sculpture', 'process-drawing'].includes(w.category)
 
 const marqueeItems = [
-  '2D', '3D', 'Photography', 'Sketches & Notes',
-  'Exhibition Design', 'Illustration', 'Mixed Media', 'Cultural Curation',
-  '2D', '3D', 'Photography', 'Sketches & Notes',
-  'Exhibition Design', 'Illustration', 'Mixed Media', 'Cultural Curation',
+  'Painting', 'Ceramics & Sculpture', 'Photography', 'Process & Drawing',
+  'Drawing', 'Cultural Curation', 'Mixed Media', 'Wearable Art',
+  'Painting', 'Ceramics & Sculpture', 'Photography', 'Process & Drawing',
+  'Drawing', 'Cultural Curation', 'Mixed Media', 'Wearable Art',
 ]
 </script>
 
@@ -91,26 +75,16 @@ const marqueeItems = [
           <button
             v-for="f in topFilters" :key="f.value"
             class="filter-btn"
-            :class="{ active: active === f.value || (f.value === 'process' && showProcessSub) }"
+            :class="{ active: active === f.value || (f.value === 'process-drawing' && showProcessSub) }"
             @click="active = f.value"
           >
             {{ f.label }}<sup class="filter-sup">{{ f.count() }}</sup>
           </button>
         </div>
         <Transition name="sub">
-          <div v-if="show2DSub" class="filter-group sub-group">
+          <div v-if="showProcessSub" class="filter-group sub-group">
             <button
-              v-for="f in twoDSubFilters" :key="f.value"
-              class="filter-btn sub"
-              :class="{ active: active === f.value }"
-              @click="active = f.value"
-            >{{ f.label }}</button>
-          </div>
-        </Transition>
-        <Transition name="sub">
-          <div v-if="showSketchSub" class="filter-group sub-group">
-            <button
-              v-for="f in sketchSubFilters" :key="f.value"
+              v-for="f in processSubFilters" :key="f.value"
               class="filter-btn sub"
               :class="{ active: active === f.value }"
               @click="active = f.value"
@@ -127,7 +101,6 @@ const marqueeItems = [
           class="card"
           :class="{ 'card--large': featured.has(work.id), 'card--padded': lightBg(work) }"
         >
-          <div class="card-number">{{ work.id }}</div>
           <div class="card-img-wrap">
             <img :src="work.src" :alt="work.title" :loading="i < 4 ? 'eager' : 'lazy'" class="card-img" />
           </div>
@@ -156,7 +129,7 @@ const marqueeItems = [
     </section>
 
     <footer class="footer">
-      <span>DA LAB — Muhammad Muaaz</span>
+      <span>Muhammad Muaaz</span>
       <span>© 2026</span>
     </footer>
   </div>
