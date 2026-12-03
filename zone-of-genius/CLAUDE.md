@@ -29,7 +29,15 @@ remembered Expo APIs, check the versioned docs).
 
 `habits` (weekly template) → `slots` (one per habit time per day, status open/done/partial/missed)
 → `checkins` (proof + coach verdict) / `misses` (reason + category). Plus `plans` (nightly 9-to-3
-tasks) and `reviews` (Friday review + notes about you).
+tasks) and `reviews` (Friday review + notes about you). `businesses` holds each business's goal
+and five major moves for the nightly advisors.
+
+## Coach
+
+`coach/COACH.md` is the coach's rulebook and becomes its system prompt in Phase 2. The mindset is
+Brendon Burchard's *High Performance Habits* (clarity, energy, necessity, productivity, influence,
+courage); the extra fields for it are `habits.why`, `plans.intention_words/feeling/key_output`,
+`reviews.hp_scores/helped_grow/courage_move`.
 
 - `ensure_slots(p_date)` RPC creates a day's slots from the template, seeding habits on first run.
 - `seed_my_habits()` adds the spec's default habits; edit the times in

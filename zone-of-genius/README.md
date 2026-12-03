@@ -11,8 +11,9 @@ You do this once, at your computer.
 1. Go to supabase.com, open your organization, and click **New project**. Name it
    `zone-of-genius` and pick the region closest to you (eu-central-1 for Europe).
 2. When it's ready, open **SQL Editor**, paste in
-   `supabase/migrations/20261203000000_phase1_schema.sql`, and click **Run**. Then do the same
-   with `supabase/migrations/20261203000100_phase1_seed_and_slots.sql`.
+   `supabase/migrations/20261203000000_phase1_schema.sql`, and click **Run**. Then do the same,
+   in order, with `20261203000100_phase1_seed_and_slots.sql` and
+   `20261203000200_high_performance.sql` from the same folder.
 3. Optional but easier: **Authentication → Sign In / Providers → Email**, turn off
    **Confirm email**. It's just you, so you can skip the confirmation email.
 4. Open **Project Settings → API** (or **API Keys**) and copy the **Project URL** and the
